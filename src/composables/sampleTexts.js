@@ -135,9 +135,9 @@ The final line is also identical.`
 
 \\paragraph{Minor corrections.} We have corrected the inconsistent notation in Section 3, fixed the typo in Equation 7, and added the missing citation identified by Reviewer 1.`
   },
-  {
+    {
     id: 'long',
-    name: 'Long document — over a page',
+    name: 'Long document — about three pages',
     left: `Remote Work Policy
 
 1. Purpose
@@ -174,7 +174,85 @@ Employees may work from another country for up to twenty working days per calend
 
 Notice of at least three weeks should be given before any period of work abroad, together with the dates and the country concerned.
 
-7. Review
+7. Health and Safety
+
+The company's duty of care extends to employees working from home. Before starting a remote arrangement, each employee must complete the short workstation assessment available on the intranet. The assessment covers the position of the screen, the height of the chair and desk, lighting, and the safe routing of cables.
+
+Where the assessment identifies a problem that cannot be solved with the equipment already provided, the employee should contact the facilities team, who will arrange a suitable solution. Accidents or injuries that occur while working must be reported in the same way as they would be in the office.
+
+8. Communication and Availability
+
+Employees working remotely should keep their status in the company chat tool up to date, so that colleagues can see at a glance whether they are available, in a meeting or away. Messages received during core hours should normally be acknowledged within two hours, even if a full answer will take longer.
+
+Email remains the preferred channel for anything that needs a written record, such as decisions, approvals and requests to other departments. Quick questions are better suited to chat, and anything that has gone back and forth more than three times is usually better settled in a short call.
+
+Employees are not expected to read or answer messages outside their working hours. Managers should be mindful of this when sending messages late in the evening, and may wish to schedule them to arrive the following morning instead.
+
+9. Meetings and Collaboration
+
+Every meeting should have a clear purpose and, where possible, a written agenda shared in advance. Meetings with remote participants should be run as if everyone were remote: each person joins from their own device, so that those at home are not left listening to a room full of people around a single microphone.
+
+Cameras are encouraged but not required. Employees who prefer to keep their camera off for part of a meeting may do so without needing to give a reason. Recordings may only be made with the agreement of everyone present, and must be deleted after ninety days.
+
+Teams are encouraged to meet in person at least once a quarter. The company will cover reasonable travel and accommodation costs for these gatherings, provided they have been agreed in advance with the department head.
+
+10. Performance and Development
+
+Remote employees are assessed against the same objectives and in the same review cycle as their colleagues in the office. Managers should judge performance by the outcomes achieved rather than by the hours an employee is seen to be online.
+
+Each employee should have a one-to-one conversation with their manager at least every two weeks. These conversations are an opportunity to discuss workload, progress and any obstacles, and should not be cancelled except in exceptional circumstances.
+
+Training and development opportunities must be offered equally to remote and office-based staff. Where a course is only available in person, the company will cover the cost of travel to attend it.
+
+11. Wellbeing
+
+Working from home can make it harder to separate work from the rest of life. Employees are encouraged to take regular breaks away from the screen, to finish work at a consistent time, and to take their full annual leave entitlement.
+
+The employee assistance programme is available to all staff, including those who work remotely. It offers confidential advice on matters such as stress, finances and family circumstances, and can be reached by telephone at any hour.
+
+12. Office Attendance and Desk Booking
+
+Employees with a remote arrangement remain welcome in the office at any time. Desks are allocated through the booking system, and should be reserved at least one working day in advance so that the facilities team can plan for the number of people expected.
+
+Lockers are available on the ground floor for employees who do not have a permanent desk. They are allocated on a first-come, first-served basis and must be emptied at the end of each week.
+
+Some teams may agree on fixed days when everyone is expected in the office. Such arrangements should be written down, reviewed every six months, and take account of employees with caring responsibilities or long journeys.
+
+13. Data Protection and Privacy
+
+Personal data about customers or colleagues must only be processed on company systems. Printed documents containing personal data should be avoided at home; where printing is unavoidable, the documents must be kept out of sight and shredded once they are no longer needed.
+
+The company does not monitor employees through their webcams or record their keystrokes. Activity on company systems is logged for security purposes only, and these logs are not used to assess individual performance.
+
+14. Insurance
+
+Most home insurance policies cover working from home without any change, but employees are advised to check with their insurer and to inform them of the arrangement if required. Company equipment is covered by the company's own insurance while it is at the employee's home.
+
+Employees should take sensible precautions to protect company equipment, such as not leaving a laptop visible in a parked car. Loss or theft must be reported to the IT team as soon as it is discovered.
+
+15. Travel to the Office
+
+Remote employees who are asked to attend the office on a day they would normally work from home may claim the cost of the journey, provided the request came from the company rather than the employee. Journeys the employee chooses to make are not reimbursed.
+
+The usual travel policy applies to all claims, including the requirement to use the most economical reasonable option and to submit receipts within one month.
+
+16. Ending a Remote Arrangement
+
+Either the employee or the company may end a remote arrangement by giving notice. The employee should give at least one month's notice; the company will give at least two months' notice, except where the arrangement is ended because of a serious breach of this policy.
+
+Where an arrangement ends, the company will work with the employee to agree a reasonable timetable for the return to the office, taking into account any changes the employee may have made to their personal circumstances in reliance on the arrangement.
+
+17. Exceptions
+
+Some roles cannot be carried out remotely, such as those that require handling physical stock, operating equipment on site or receiving visitors. Employees in these roles may still request occasional remote days for tasks that do not depend on being present, such as training or report writing.
+
+Requests that fall outside this policy may be put to the people team, who will consider each case on its merits.
+
+18. Responsibilities
+
+Employees are responsible for following this policy, keeping their workstation safe, and raising any problems promptly. Managers are responsible for applying the policy fairly and consistently across their teams. The people team is responsible for maintaining the policy and for answering questions about how it applies.
+
+19. Review
 
 This policy will be reviewed annually. Suggestions for amendment may be sent to the people team at any time and will be considered at the next review.`,
     right: `Remote Work Policy
@@ -213,7 +291,85 @@ Employees may work from another country for up to thirty working days per calend
 
 Notice of at least four weeks should be given before any period of work abroad, together with the dates and the country concerned.
 
-7. Review
+7. Health and Safety
+
+The company's duty of care extends to employees working from home. Before starting a remote arrangement, each employee must complete the brief workstation assessment available on the intranet. The assessment covers the position of the screen, the height of the chair and desk, lighting, and the safe routing of cables.
+
+Where the assessment identifies a problem that cannot be solved with the equipment already provided, the employee should contact the facilities team, who will organise a suitable solution. Accidents or injuries that occur while working must be reported in the same way as they would be in the office.
+
+8. Communication and Availability
+
+Employees working remotely should keep their status in the company chat tool up to date, so that colleagues can see at a glance whether they are available, in a meeting or away. Messages received during core hours should normally be acknowledged within one hour, even if a full answer will take longer.
+
+Email remains the preferred channel for anything that needs a written record, such as decisions, approvals and requests to other departments. Short questions are better suited to chat, and anything that has gone back and forth more than three times is usually better settled in a short call.
+
+Employees are not expected to read or answer messages outside their working hours. Managers should be mindful of this when sending messages late in the evening, and are encouraged to schedule them to arrive the following morning instead.
+
+9. Meetings and Collaboration
+
+Every meeting should have a clear purpose and, where possible, a written agenda shared in advance. Meetings with remote participants should be run as if everyone were remote: each person joins from their own device, so that those at home are not left listening to a room full of people around a single microphone.
+
+Cameras are encouraged but not required. Employees who prefer to keep their camera off for part of a meeting may do so without needing to give a reason. Recordings may only be made with the agreement of everyone present, and must be deleted after sixty days.
+
+Teams are encouraged to meet in person at least twice a year. The company will cover reasonable travel and accommodation costs for these gatherings, provided they have been agreed in advance with the department head.
+
+10. Performance and Development
+
+Remote employees are assessed against the same objectives and in the same review cycle as their colleagues in the office. Managers should judge performance by the outcomes achieved rather than by the hours an employee is seen to be online.
+
+Each employee should have a one-to-one conversation with their manager at least every two weeks. These conversations are an opportunity to discuss workload, progress and any obstacles, and should not be cancelled except in exceptional circumstances.
+
+Training and development opportunities must be offered equally to remote and office-based staff. Where a course is only available in person, the company will cover the cost of travel to attend it.
+
+11. Wellbeing
+
+Working from home can make it harder to separate work from the rest of life. Employees are encouraged to take regular breaks away from the screen, to finish work at a consistent time, and to take their full annual leave entitlement.
+
+The employee assistance programme is available to all staff, including those who work remotely. It offers confidential advice on matters such as stress, finances and family circumstances, and can be reached by telephone at any hour.
+
+In addition, every employee may take two wellbeing days each calendar year. These are separate from annual leave, may be taken at short notice, and do not require any explanation.
+
+12. Office Attendance and Desk Booking
+
+Employees with a remote arrangement remain welcome in the office at any time. Desks are allocated through the booking system, and should be reserved at least two working days in advance so that the facilities team can plan for the number of people expected.
+
+Some teams may agree on fixed days when everyone is expected in the office. Such arrangements should be written down, reviewed every six months, and take account of employees with caring responsibilities or long journeys.
+
+13. Data Protection and Privacy
+
+Personal data about customers or colleagues must only be processed on company systems. Printed documents containing personal data should be avoided at home; where printing is unavoidable, the documents must be kept out of sight and shredded once they are no longer needed.
+
+The company does not monitor employees through their webcams or record their keystrokes. Activity on company systems is logged for security purposes only, and these logs are not used to assess individual performance.
+
+14. Insurance
+
+Most home insurance policies cover working from home without any change, but employees are advised to check with their insurer and to inform them of the arrangement if required. Company equipment is covered by the company's own insurance while it is at the employee's home.
+
+Employees should take sensible precautions to protect company equipment, such as not leaving a laptop visible in a parked car. Loss or theft must be reported to the IT team as soon as it is discovered.
+
+15. Travel to the Office
+
+Remote employees who are asked to attend the office on a day they would normally work from home may claim the cost of the journey, provided the request came from the company rather than the employee. Journeys the employee chooses to make are not reimbursed.
+
+The usual travel policy applies to all claims, including the requirement to use the most economical reasonable option and to submit receipts within one month.
+
+16. Ending a Remote Arrangement
+
+Either the employee or the company may end a remote arrangement by giving notice. The employee should give at least four weeks' notice; the company will give at least three months' notice, except where the arrangement is ended because of a serious breach of this policy.
+
+Where an arrangement ends, the company will work with the employee to agree a reasonable timetable for the return to the office, taking into account any changes the employee may have made to their personal circumstances in reliance on the arrangement.
+
+17. Exceptions
+
+Certain roles cannot be performed away from the office, for example those that involve handling physical stock, running equipment on site or welcoming visitors. Staff in such roles may nevertheless ask for occasional remote days for work that does not rely on being present, such as training courses or writing reports.
+
+Requests that fall outside this policy may be put to the people team, who will consider each case on its merits.
+
+18. Responsibilities
+
+Employees are responsible for following this policy, keeping their workstation safe, and raising any problems promptly. Managers are responsible for applying the policy fairly and consistently across their teams. The people team is responsible for maintaining the policy and for answering questions about how it applies.
+
+19. Review
 
 This policy will be reviewed annually. Proposals for amendment may be sent to the people team at any time and will be considered at the next review.`
   },
