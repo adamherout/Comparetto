@@ -5,6 +5,7 @@ import { useDiffEngine } from './composables/useDiffEngine'
 import { useDiffTooltip } from './composables/useDiffTooltip'
 import { useAdminPanel, PALETTES } from './composables/useAdminPanel'
 import { SAMPLE_TEXTS } from './composables/sampleTexts'
+import Minimap from './components/Minimap.vue'
 
 // Use the diff engine composable to manage state and logic related to text comparison
 const { 
@@ -17,6 +18,9 @@ const {
   splitWhitespace, 
   handleEdit,
   handleKeyDown,
+  handlePaste,
+  rightContainer,
+  leftContainer,
   undo,
   redo,
   canUndo,
@@ -27,6 +31,7 @@ const {
 const {
   isHoverEnabled,
   isLeftEditable,
+  preview,
   isPreviewTarget,
   startPreview,
   endPreview,
@@ -113,6 +118,8 @@ const isDarkMode = ref(document.documentElement.getAttribute('data-theme') === '
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
 // Computed property to determine if the diff view should be shown
 const showDiff = computed(() => isDiffEnabled.value && leftText.value && rightText.value)
+// State to track if the minimap is present for either panel
+const hasMinimap = ref(false)
 
 const applyTheme = (dark) => {
   isDarkMode.value = dark
@@ -212,6 +219,7 @@ const syncScroll = (event) => {
   if (sourceRange <= 0) return
 
   target.scrollTop = (source.scrollTop / sourceRange) * targetRange
+
 }
 
 </script>
@@ -376,6 +384,7 @@ const syncScroll = (event) => {
           v-if="showDiff" 
           ref="leftContainer"
           class="content-display scroll-sync"
+          :class="{ 'has-minimap': hasMinimap }"
           :contenteditable="isLeftEditable"
           spellcheck="false"
           @scroll="syncScroll"
@@ -436,6 +445,7 @@ const syncScroll = (event) => {
           class="scroll-sync"
           @scroll="syncScroll"
         ></textarea>
+        <Minimap :source="leftContainer" :visible="hasMinimap" :paused="preview.index !== null" @overflow="hasMinimap = $event" />
         <div v-if="!leftText" class="empty-overlay">
         <button class="big-paste-btn" @click="pasteText('left')">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -473,6 +483,7 @@ const syncScroll = (event) => {
           v-if="showDiff" 
           ref="rightContainer"
           class="content-display scroll-sync"
+          :class="{ 'has-minimap': hasMinimap }"
           contenteditable="true"
           spellcheck="false"
           @scroll="syncScroll"
@@ -533,6 +544,7 @@ const syncScroll = (event) => {
           class="scroll-sync"
           @scroll="syncScroll"
         ></textarea>
+        <Minimap :source="rightContainer" :visible="hasMinimap" :paused="preview.index !== null"/>
         <div v-if="!rightText" class="empty-overlay">
           <button class="big-paste-btn" @click="pasteText('right')">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

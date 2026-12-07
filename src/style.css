@@ -24,6 +24,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --minimap-width: 80px;
 }
 
 :root[data-theme="dark"] {
@@ -675,3 +676,69 @@ textarea {
   text-decoration: underline;
 }
 /* TEMPORARY palette review panel */
+
+.content-display.has-minimap {
+  padding-right: calc(1rem + var(--minimap-width));
+  scrollbar-width: none;
+}
+
+.content-display.has-minimap::-webkit-scrollbar {
+  display: none;
+}
+
+.minimap {
+  position: absolute;
+  right: 0;
+  width: var(--minimap-width);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  border-left: 1px solid var(--border-main);
+  background-color: var(--bg-panel);
+}
+
+.minimap-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.minimap-content > .content-display {
+  height: auto;
+  overflow: visible;
+  background: none;
+}
+
+.minimap-viewport {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: color-mix(in srgb, var(--text-main) 12%, transparent);
+  pointer-events: none;
+}
+
+.minimap:hover .minimap-viewport {
+  background-color: color-mix(in srgb, var(--text-main) 20%, transparent);
+}
+
+.minimap-content .content-display * {
+  background: none;
+  color: inherit;
+}
+
+.minimap-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.minimap-line.removed {
+  background-color: var(--diff-removed-bg);
+}
+
+.minimap-line.added {
+  background-color: var(--diff-added-bg);
+}
