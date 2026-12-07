@@ -5,6 +5,7 @@ import { useDiffEngine } from './composables/useDiffEngine'
 import { useDiffTooltip } from './composables/useDiffTooltip'
 import { useAdminPanel, PALETTES } from './composables/useAdminPanel'
 import { SAMPLE_TEXTS } from './composables/sampleTexts'
+import Minimap from './components/Minimap.vue'
 
 // Use the diff engine composable to manage state and logic related to text comparison
 const { 
@@ -17,6 +18,9 @@ const {
   splitWhitespace, 
   handleEdit,
   handleKeyDown,
+  handlePaste,
+  rightContainer,
+  leftContainer,
   undo,
   redo,
   canUndo,
@@ -27,6 +31,7 @@ const {
 const {
   isHoverEnabled,
   isLeftEditable,
+  preview,
   isPreviewTarget,
   startPreview,
   endPreview,
@@ -71,7 +76,7 @@ const handleLogoClick = (event) => {
 
   tapTimer = setTimeout(() => { tapCount = 0 }, TAP_WINDOW_MS)
 }
-const { isAdminOpen, paletteId, sampleId } = useAdminPanel({ leftText, rightText })
+const { isAdminOpen, paletteId, sampleId, showButtonLabels } = useAdminPanel({ leftText, rightText })
 
 const currentPalette = computed(
   () => PALETTES.find((p) => p.id === paletteId.value) || PALETTES[0]
@@ -113,6 +118,8 @@ const isDarkMode = ref(document.documentElement.getAttribute('data-theme') === '
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
 // Computed property to determine if the diff view should be shown
 const showDiff = computed(() => isDiffEnabled.value && leftText.value && rightText.value)
+// State to track if the minimap is present for either panel
+const hasMinimap = ref(false)
 
 const applyTheme = (dark) => {
   isDarkMode.value = dark
@@ -190,6 +197,31 @@ const clearText = (targetPanel) => {
   if (targetPanel === 'left') leftText.value = ''
   if (targetPanel === 'right') rightText.value = ''
 }
+
+// Scroll synchronization logic
+let scrollLeader = null
+let leaderTimeout = null
+
+// Synchronizes the scroll position of two panels
+const syncScroll = (event) => {
+  const source = event.target
+  if (scrollLeader && scrollLeader !== source) return
+
+  scrollLeader = source
+  clearTimeout(leaderTimeout)
+  leaderTimeout = setTimeout(() => { scrollLeader = null }, 100)
+
+  const target = [...document.querySelectorAll('.scroll-sync')].find(el => el !== source)
+  if (!target) return
+
+  const sourceRange = source.scrollHeight - source.clientHeight
+  const targetRange = target.scrollHeight - target.clientHeight
+  if (sourceRange <= 0) return
+
+  target.scrollTop = (source.scrollTop / sourceRange) * targetRange
+
+}
+
 </script>
 
 <template>
@@ -235,40 +267,39 @@ const clearText = (targetPanel) => {
           
           <button 
             class="icon-btn toggle-btn" 
-            :class="{ 'is-active': isHoverEnabled }"
+            :class="{ 'is-active': isHoverEnabled, 'action-btn': showButtonLabels }"
             :aria-pressed="isHoverEnabled"
-            aria-label="Hover to preview changes"
-            title="Hover to preview changes"
+            aria-label="Click a change to take it over"
+            title="Click a change to take it over"
             @click="isHoverEnabled = !isHoverEnabled"
           >
+            <!-- A cursor clicking one marked word -->
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="7" width="14" height="7" rx="1.5" fill="currentColor" fill-opacity="0.25"></rect>
-              <path d="M13 12l3 9 2.2-3.8 4.3-1.5L13 12z"></path>
+              <path d="M3 5h18"></path>
+              <rect class="icon-mark added" x="3" y="9" width="10" height="5" rx="1.2"></rect>
+              <path d="M3 18h6"></path>
+              <path d="M12 12l2.6 8 1.5-3.1 3.1-1.5z"></path>
             </svg>
+            <span v-if="showButtonLabels">Change</span>
           </button>
 
-          <button 
+                    <button 
             class="icon-btn toggle-btn" 
-            :class="{ 'is-active': isDiffEnabled }"
+            :class="{ 'is-active': isDiffEnabled, 'action-btn': showButtonLabels }"
             :aria-pressed="isDiffEnabled"
             aria-label="Highlight differences"
             title="Highlight differences"
             @click="isDiffEnabled = !isDiffEnabled"
           >
+            <!-- Lines of text with one removed and one added word marked -->
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="M12 4v16"></path>
-              <g stroke-width="1.5">
-                <path d="M5 12h4"></path>
-                <path d="M5 15.5h4"></path>
-                <path d="M15 8.5h4"></path>
-                <path d="M15 15.5h4"></path>
-              </g>
-              <g stroke-width="2.75">
-                <path d="M5 8.5h4"></path>
-                <path d="M15 12h4"></path>
-              </g>
+              <rect class="icon-mark removed" x="10" y="3.5" width="11" height="5" rx="1.2"></rect>
+              <rect class="icon-mark added" x="3" y="9.5" width="9" height="5" rx="1.2"></rect>
+              <path d="M3 6h4"></path>
+              <path d="M15 12h6"></path>
+              <path d="M3 18h18"></path>
             </svg>
+            <span v-if="showButtonLabels">Highlight</span>
           </button>
 
           <button class="icon-btn action-btn" title="Export patch file" @click="isPatchOpen = true" style="display: none;">
@@ -351,9 +382,11 @@ const clearText = (targetPanel) => {
                 <div 
           v-if="showDiff" 
           ref="leftContainer"
-          class="content-display"
+          class="content-display scroll-sync"
+          :class="{ 'has-minimap': hasMinimap }"
           :contenteditable="isLeftEditable"
           spellcheck="false"
+          @scroll="syncScroll"
           @input="handleEdit($event, 'left')"
           @keydown="handleKeyDown($event, 'left')"
           @paste="handlePaste($event, 'left')"
@@ -408,7 +441,10 @@ const clearText = (targetPanel) => {
         <textarea 
           v-else 
           v-model="leftText"
+          class="scroll-sync"
+          @scroll="syncScroll"
         ></textarea>
+        <Minimap :source="leftContainer" :visible="hasMinimap" :paused="preview.index !== null" @overflow="hasMinimap = $event" />
         <div v-if="!leftText" class="empty-overlay">
         <button class="big-paste-btn" @click="pasteText('left')">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -445,9 +481,11 @@ const clearText = (targetPanel) => {
         <div 
           v-if="showDiff" 
           ref="rightContainer"
-          class="content-display"
+          class="content-display scroll-sync"
+          :class="{ 'has-minimap': hasMinimap }"
           contenteditable="true"
           spellcheck="false"
+          @scroll="syncScroll"
           @input="handleEdit($event, 'right')"
           @keydown="handleKeyDown($event, 'right')"
           @paste="handlePaste($event, 'right')"
@@ -502,7 +540,10 @@ const clearText = (targetPanel) => {
         <textarea 
           v-else 
           v-model="rightText"
+          class="scroll-sync"
+          @scroll="syncScroll"
         ></textarea>
+        <Minimap :source="rightContainer" :visible="hasMinimap" :paused="preview.index !== null"/>
         <div v-if="!rightText" class="empty-overlay">
           <button class="big-paste-btn" @click="pasteText('right')">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -593,6 +634,12 @@ const clearText = (targetPanel) => {
 
             <p class="hint">{{ currentPalette.note }}</p>
 
+
+            <label class="check-field">
+              <input type="checkbox" v-model="showButtonLabels" />
+              <span>Show labels on the header toggles</span>
+            </label>
+            
             <div class="admin-sample">
               <span>In the heart of a </span>
               <span class="replacement-grid">
