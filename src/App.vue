@@ -190,6 +190,30 @@ const clearText = (targetPanel) => {
   if (targetPanel === 'left') leftText.value = ''
   if (targetPanel === 'right') rightText.value = ''
 }
+
+// Scroll synchronization logic
+let scrollLeader = null
+let leaderTimeout = null
+
+// Synchronizes the scroll position of two panels
+const syncScroll = (event) => {
+  const source = event.target
+  if (scrollLeader && scrollLeader !== source) return
+
+  scrollLeader = source
+  clearTimeout(leaderTimeout)
+  leaderTimeout = setTimeout(() => { scrollLeader = null }, 100)
+
+  const target = [...document.querySelectorAll('.scroll-sync')].find(el => el !== source)
+  if (!target) return
+
+  const sourceRange = source.scrollHeight - source.clientHeight
+  const targetRange = target.scrollHeight - target.clientHeight
+  if (sourceRange <= 0) return
+
+  target.scrollTop = (source.scrollTop / sourceRange) * targetRange
+}
+
 </script>
 
 <template>
@@ -351,9 +375,10 @@ const clearText = (targetPanel) => {
                 <div 
           v-if="showDiff" 
           ref="leftContainer"
-          class="content-display"
+          class="content-display scroll-sync"
           :contenteditable="isLeftEditable"
           spellcheck="false"
+          @scroll="syncScroll"
           @input="handleEdit($event, 'left')"
           @keydown="handleKeyDown($event, 'left')"
           @paste="handlePaste($event, 'left')"
@@ -408,6 +433,8 @@ const clearText = (targetPanel) => {
         <textarea 
           v-else 
           v-model="leftText"
+          class="scroll-sync"
+          @scroll="syncScroll"
         ></textarea>
         <div v-if="!leftText" class="empty-overlay">
         <button class="big-paste-btn" @click="pasteText('left')">
@@ -445,9 +472,10 @@ const clearText = (targetPanel) => {
         <div 
           v-if="showDiff" 
           ref="rightContainer"
-          class="content-display"
+          class="content-display scroll-sync"
           contenteditable="true"
           spellcheck="false"
+          @scroll="syncScroll"
           @input="handleEdit($event, 'right')"
           @keydown="handleKeyDown($event, 'right')"
           @paste="handlePaste($event, 'right')"
@@ -502,6 +530,8 @@ const clearText = (targetPanel) => {
         <textarea 
           v-else 
           v-model="rightText"
+          class="scroll-sync"
+          @scroll="syncScroll"
         ></textarea>
         <div v-if="!rightText" class="empty-overlay">
           <button class="big-paste-btn" @click="pasteText('right')">
