@@ -160,5 +160,10 @@ export function useAdminPanel(panels) {
     if (id) loadSample(id)
   })
 
-    return { isAdminOpen, paletteId, applyPalette, sampleId, loadSample }
+  // Whether the header toggles show a word next to their icon, to compare both looks
+  const showButtonLabels = ref(localStorage.getItem('buttonLabels') === 'true')
+
+  watch(showButtonLabels, (val) => localStorage.setItem('buttonLabels', val))
+
+  return { isAdminOpen, paletteId, applyPalette, sampleId, loadSample, showButtonLabels }
 }

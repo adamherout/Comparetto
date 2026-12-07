@@ -216,8 +216,8 @@ input:checked + .slider:before {
   border-color: var(--text-main);
 }
 
-.toggle-btn:not(.is-active) {
-  opacity: 0.55;
+.toggle-btn:not(.is-active):hover {
+  background-color: color-mix(in srgb, var(--btn-hover) 45%, transparent);
 }
 
 .icon-btn svg {
@@ -448,6 +448,36 @@ textarea {
   user-select: none;
 }
 
+.highlight-removed,
+.highlight-added,
+.dotted-bg,
+.preview-incoming,
+.preview-incoming-added,
+.preview-restore,
+.preview-restore-added,
+.preview-delete,
+.preview-delete-added {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-removed,
+  .highlight-added,
+  .dotted-bg,
+  .preview-incoming,
+  .preview-incoming-added,
+  .preview-restore,
+  .preview-restore-added,
+  .preview-delete,
+  .preview-delete-added {
+    transition: none;
+  }
+}
+
 .interactive-hovers .replacement-grid,
 .interactive-hovers .highlight-removed,
 .interactive-hovers .highlight-added,
@@ -638,7 +668,7 @@ textarea {
 }
 
 .menu-items.is-expanded {
-  max-width: 200px;
+  max-width: 400px;
   opacity: 1;
   margin-right: 1rem;
 }
@@ -674,6 +704,14 @@ textarea {
 
 :root[data-palette="mono"] .highlight-added {
   text-decoration: underline;
+}
+
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
 }
 /* TEMPORARY palette review panel */
 
@@ -741,4 +779,21 @@ textarea {
 
 .minimap-line.added {
   background-color: var(--diff-added-bg);
+}
+
+.icon-mark {
+  fill: currentColor;
+  fill-opacity: 0.3;
+  stroke: none;
+  transition: fill 0.2s ease, fill-opacity 0.2s ease;
+}
+
+.toggle-btn.is-active .icon-mark.removed {
+  fill: var(--diff-removed-text);
+  fill-opacity: 0.55;
+}
+
+.toggle-btn.is-active .icon-mark.added {
+  fill: var(--diff-added-text);
+  fill-opacity: 0.55;
 }
