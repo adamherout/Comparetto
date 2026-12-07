@@ -17,9 +17,10 @@ const {
   splitWhitespace, 
   handleEdit,
   handleKeyDown,
-  handlePaste,
-  rightContainer,
-  leftContainer
+  undo,
+  redo,
+  canUndo,
+  canRedo
 } = useDiffEngine()
 
 // Use the diff tooltip composable to manage state and logic related to the floating tooltip
@@ -200,9 +201,35 @@ const clearText = (targetPanel) => {
 
   <div class="workspace">
     <header class="header">
-            <h1 class="logo-btn" @click="handleLogoClick">Comparetto</h1>
-      
+            <h1 class="logo-btn" @click="handleLogoClick">Comparetto</h1>      
       <div class="header-controls">
+          <div class="history-btns">
+          <button
+            class="icon-btn"
+            :disabled="!canUndo"
+            aria-label="Undo"
+            title="Undo (Ctrl+Z)"
+            @click="undo"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 14 4 9l5-5"></path>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+            </svg>
+          </button>
+
+          <button
+            class="icon-btn"
+            :disabled="!canRedo"
+            aria-label="Redo"
+            title="Redo (Ctrl+Shift+Z)"
+            @click="redo"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 14 5-5-5-5"></path>
+              <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"></path>
+            </svg>
+          </button>
+        </div>
         <!-- The sliding container for the tools -->
         <div class="menu-items" :class="{ 'is-expanded': isMenuExpanded }">
           

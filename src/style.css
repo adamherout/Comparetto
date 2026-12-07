@@ -182,6 +182,17 @@ input:checked + .slider:before {
   border-color: var(--text-main);
 }
 
+.history-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
 .clear-btn:hover {
   background-color: #cc0000;
   border-color: #cc0000;
@@ -607,6 +618,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 1rem;
 }
 
 .menu-items {
